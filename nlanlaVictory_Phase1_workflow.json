@@ -56,13 +56,13 @@
             {
               "id": "c002",
               "name": "hfApiKey",
-              "value": "PASTE_YOUR_HF_KEY_HERE",
+              "value": "={{ $env.HUGGING_FACE_API_KEY }}",
               "type": "string"
             },
             {
               "id": "c003",
               "name": "stabilityApiKey",
-              "value": "PASTE_YOUR_STABILITY_KEY_HERE",
+              "value": "={{ $env.STABILITY_AI_API_KEY }}",
               "type": "string"
             }
           ]
