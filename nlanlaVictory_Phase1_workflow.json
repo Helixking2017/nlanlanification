@@ -47,24 +47,9 @@
         "duplicateItem": false,
         "assignments": {
           "assignments": [
-            {
-              "id": "c001",
-              "name": "provider",
-              "value": "huggingface",
-              "type": "string"
-            },
-            {
-              "id": "c002",
-              "name": "hfApiKey",
-              "value": "={{ $env.HUGGING_FACE_API_KEY }}",
-              "type": "string"
-            },
-            {
-              "id": "c003",
-              "name": "stabilityApiKey",
-              "value": "={{ $env.STABILITY_AI_API_KEY }}",
-              "type": "string"
-            }
+            { "id": "c001", "name": "provider",       "value": "huggingface",                    "type": "string" },
+            { "id": "c002", "name": "hfApiKey",       "value": "={{ $env.HUGGING_FACE_API_KEY }}", "type": "string" },
+            { "id": "c003", "name": "stabilityApiKey","value": "={{ $env.STABILITY_AI_API_KEY }}", "type": "string" }
           ]
         },
         "options": { "include": "all" }
@@ -81,51 +66,53 @@
         "duplicateItem": false,
         "assignments": {
           "assignments": [
+            { "id": "p000", "name": "sku",            "value": "={{ $json.sku }}",       "type": "string" },
+            { "id": "p001", "name": "provider",       "value": "={{ $json.provider }}",  "type": "string" },
             {
-              "id": "p000",
+              "id": "p002",
               "name": "authHeader",
               "value": "={{ 'Bearer ' + ($json.provider === 'huggingface' ? $json.hfApiKey : $json.stabilityApiKey) }}",
               "type": "string"
             },
             {
-              "id": "p001",
+              "id": "p003",
               "name": "negativePrompt",
               "value": "blurry, out of focus, watermark, text, logo, low quality, deformed, distorted, extra items, colored background, grey background, shadow artifacts, warped jewelry, duplicate",
               "type": "string"
             },
             {
-              "id": "p002",
+              "id": "p004",
               "name": "masterPrompt",
               "value": "={{ 'Commercial jewelry photography of a ' + $json.productName + ', ' + $json.metal + ', ' + $json.chainType + ', ' + $json.stone + ' in ' + $json.setting + ', ' + $json.finish + ' finish, ' + $json.lengthCm + ', centered on a pure seamless solid white (#FFFFFF) background, macro microlens focus, ultra-sharp detail, crisp textures, shallow depth of field, elegant cinematic bokeh, high-end editorial studio lighting, realistic light caustics, physical light refractions, professional brilliant metallic gold shine, natural sparkling facets on diamond, the product fills 85% of the frame, zero props or distractions, 8K resolution, photorealistic' }}",
               "type": "string"
             },
             {
-              "id": "p003",
+              "id": "p005",
               "name": "claspPrompt",
               "value": "={{ 'Extreme close-up macro photograph of a ' + $json.clasp + ' clasp on a fine jewelry necklace, ' + $json.metal + ', pure seamless solid white (#FFFFFF) background, ultra-sharp micro detail, professional studio lighting, 8K resolution, photorealistic' }}",
               "type": "string"
             },
             {
-              "id": "p004",
+              "id": "p006",
               "name": "stonePrompt",
               "value": "={{ 'Extreme close-up macro photograph of a ' + $json.stone + ' in ' + $json.setting + ', ' + $json.metal + ', pure seamless solid white (#FFFFFF) background, ultra-sharp micro detail, brilliant light refractions and facets, professional studio lighting, 8K resolution, photorealistic' }}",
               "type": "string"
             },
             {
-              "id": "p005",
+              "id": "p007",
               "name": "chainPrompt",
               "value": "={{ 'Extreme close-up macro photograph of a ' + $json.chainType + ', ' + $json.metal + ', ' + $json.chainWidthMm + ' width, pure seamless solid white (#FFFFFF) background, ultra-sharp micro detail, professional studio lighting, 8K resolution, photorealistic' }}",
               "type": "string"
             },
             {
-              "id": "p006",
+              "id": "p008",
               "name": "pendantPrompt",
               "value": "={{ 'Extreme close-up macro photograph of a ' + $json.pendantSizeMm + ' pendant, ' + $json.stone + ' in ' + $json.setting + ', ' + $json.metal + ', ' + $json.finish + ' finish, pure seamless solid white (#FFFFFF) background, ultra-sharp micro detail, brilliant light refractions, professional studio lighting, 8K resolution, photorealistic' }}",
               "type": "string"
             }
           ]
         },
-        "options": { "include": "all" }
+        "options": {}
       }
     },
     {
@@ -158,18 +145,17 @@
       "parameters": {
         "method": "POST",
         "url": "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell",
-        "authentication": "none",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
-            { "name": "Authorization", "value": "={{ $('Build Prompts').item.json.authHeader }}" }
+            { "name": "Authorization", "value": "={{ $json.authHeader }}" }
           ]
         },
         "sendBody": true,
         "contentType": "json",
         "bodyParameters": {
           "parameters": [
-            { "name": "inputs", "value": "={{ $('Build Prompts').item.json.masterPrompt }}" }
+            { "name": "inputs", "value": "={{ $json.masterPrompt }}" }
           ]
         },
         "options": { "response": { "response": { "responseFormat": "file" } } }
@@ -184,18 +170,17 @@
       "parameters": {
         "method": "POST",
         "url": "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell",
-        "authentication": "none",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
-            { "name": "Authorization", "value": "={{ $('Build Prompts').item.json.authHeader }}" }
+            { "name": "Authorization", "value": "={{ $json.authHeader }}" }
           ]
         },
         "sendBody": true,
         "contentType": "json",
         "bodyParameters": {
           "parameters": [
-            { "name": "inputs", "value": "={{ $('Build Prompts').item.json.claspPrompt }}" }
+            { "name": "inputs", "value": "={{ $json.claspPrompt }}" }
           ]
         },
         "options": { "response": { "response": { "responseFormat": "file" } } }
@@ -210,18 +195,17 @@
       "parameters": {
         "method": "POST",
         "url": "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell",
-        "authentication": "none",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
-            { "name": "Authorization", "value": "={{ $('Build Prompts').item.json.authHeader }}" }
+            { "name": "Authorization", "value": "={{ $json.authHeader }}" }
           ]
         },
         "sendBody": true,
         "contentType": "json",
         "bodyParameters": {
           "parameters": [
-            { "name": "inputs", "value": "={{ $('Build Prompts').item.json.stonePrompt }}" }
+            { "name": "inputs", "value": "={{ $json.stonePrompt }}" }
           ]
         },
         "options": { "response": { "response": { "responseFormat": "file" } } }
@@ -236,18 +220,17 @@
       "parameters": {
         "method": "POST",
         "url": "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell",
-        "authentication": "none",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
-            { "name": "Authorization", "value": "={{ $('Build Prompts').item.json.authHeader }}" }
+            { "name": "Authorization", "value": "={{ $json.authHeader }}" }
           ]
         },
         "sendBody": true,
         "contentType": "json",
         "bodyParameters": {
           "parameters": [
-            { "name": "inputs", "value": "={{ $('Build Prompts').item.json.chainPrompt }}" }
+            { "name": "inputs", "value": "={{ $json.chainPrompt }}" }
           ]
         },
         "options": { "response": { "response": { "responseFormat": "file" } } }
@@ -262,18 +245,17 @@
       "parameters": {
         "method": "POST",
         "url": "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell",
-        "authentication": "none",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
-            { "name": "Authorization", "value": "={{ $('Build Prompts').item.json.authHeader }}" }
+            { "name": "Authorization", "value": "={{ $json.authHeader }}" }
           ]
         },
         "sendBody": true,
         "contentType": "json",
         "bodyParameters": {
           "parameters": [
-            { "name": "inputs", "value": "={{ $('Build Prompts').item.json.pendantPrompt }}" }
+            { "name": "inputs", "value": "={{ $json.pendantPrompt }}" }
           ]
         },
         "options": { "response": { "response": { "responseFormat": "file" } } }
@@ -297,11 +279,10 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.stability.ai/v2beta/stable-image/generate/core",
-        "authentication": "none",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
-            { "name": "Authorization", "value": "={{ $('Build Prompts').item.json.authHeader }}" },
+            { "name": "Authorization", "value": "={{ $json.authHeader }}" },
             { "name": "Accept",        "value": "image/*" }
           ]
         },
@@ -309,8 +290,8 @@
         "contentType": "multipart-form-data",
         "bodyParameters": {
           "parameters": [
-            { "name": "prompt",          "value": "={{ $('Build Prompts').item.json.masterPrompt }}" },
-            { "name": "negative_prompt", "value": "={{ $('Build Prompts').item.json.negativePrompt }}" },
+            { "name": "prompt",          "value": "={{ $json.masterPrompt }}" },
+            { "name": "negative_prompt", "value": "={{ $json.negativePrompt }}" },
             { "name": "output_format",   "value": "png" },
             { "name": "aspect_ratio",    "value": "1:1" }
           ]
@@ -327,11 +308,10 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.stability.ai/v2beta/stable-image/generate/core",
-        "authentication": "none",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
-            { "name": "Authorization", "value": "={{ $('Build Prompts').item.json.authHeader }}" },
+            { "name": "Authorization", "value": "={{ $json.authHeader }}" },
             { "name": "Accept",        "value": "image/*" }
           ]
         },
@@ -339,8 +319,8 @@
         "contentType": "multipart-form-data",
         "bodyParameters": {
           "parameters": [
-            { "name": "prompt",          "value": "={{ $('Build Prompts').item.json.claspPrompt }}" },
-            { "name": "negative_prompt", "value": "={{ $('Build Prompts').item.json.negativePrompt }}" },
+            { "name": "prompt",          "value": "={{ $json.claspPrompt }}" },
+            { "name": "negative_prompt", "value": "={{ $json.negativePrompt }}" },
             { "name": "output_format",   "value": "png" },
             { "name": "aspect_ratio",    "value": "1:1" }
           ]
@@ -357,11 +337,10 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.stability.ai/v2beta/stable-image/generate/core",
-        "authentication": "none",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
-            { "name": "Authorization", "value": "={{ $('Build Prompts').item.json.authHeader }}" },
+            { "name": "Authorization", "value": "={{ $json.authHeader }}" },
             { "name": "Accept",        "value": "image/*" }
           ]
         },
@@ -369,8 +348,8 @@
         "contentType": "multipart-form-data",
         "bodyParameters": {
           "parameters": [
-            { "name": "prompt",          "value": "={{ $('Build Prompts').item.json.stonePrompt }}" },
-            { "name": "negative_prompt", "value": "={{ $('Build Prompts').item.json.negativePrompt }}" },
+            { "name": "prompt",          "value": "={{ $json.stonePrompt }}" },
+            { "name": "negative_prompt", "value": "={{ $json.negativePrompt }}" },
             { "name": "output_format",   "value": "png" },
             { "name": "aspect_ratio",    "value": "1:1" }
           ]
@@ -387,11 +366,10 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.stability.ai/v2beta/stable-image/generate/core",
-        "authentication": "none",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
-            { "name": "Authorization", "value": "={{ $('Build Prompts').item.json.authHeader }}" },
+            { "name": "Authorization", "value": "={{ $json.authHeader }}" },
             { "name": "Accept",        "value": "image/*" }
           ]
         },
@@ -399,8 +377,8 @@
         "contentType": "multipart-form-data",
         "bodyParameters": {
           "parameters": [
-            { "name": "prompt",          "value": "={{ $('Build Prompts').item.json.chainPrompt }}" },
-            { "name": "negative_prompt", "value": "={{ $('Build Prompts').item.json.negativePrompt }}" },
+            { "name": "prompt",          "value": "={{ $json.chainPrompt }}" },
+            { "name": "negative_prompt", "value": "={{ $json.negativePrompt }}" },
             { "name": "output_format",   "value": "png" },
             { "name": "aspect_ratio",    "value": "1:1" }
           ]
@@ -417,11 +395,10 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.stability.ai/v2beta/stable-image/generate/core",
-        "authentication": "none",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
-            { "name": "Authorization", "value": "={{ $('Build Prompts').item.json.authHeader }}" },
+            { "name": "Authorization", "value": "={{ $json.authHeader }}" },
             { "name": "Accept",        "value": "image/*" }
           ]
         },
@@ -429,8 +406,8 @@
         "contentType": "multipart-form-data",
         "bodyParameters": {
           "parameters": [
-            { "name": "prompt",          "value": "={{ $('Build Prompts').item.json.pendantPrompt }}" },
-            { "name": "negative_prompt", "value": "={{ $('Build Prompts').item.json.negativePrompt }}" },
+            { "name": "prompt",          "value": "={{ $json.pendantPrompt }}" },
+            { "name": "negative_prompt", "value": "={{ $json.negativePrompt }}" },
             { "name": "output_format",   "value": "png" },
             { "name": "aspect_ratio",    "value": "1:1" }
           ]
@@ -455,7 +432,7 @@
       "position": [1760, 900],
       "parameters": {
         "mode": "runOnceForAllItems",
-        "jsCode": "const items = $input.all();\nconst sku = $('Build Prompts').item.json.sku;\nconst provider = $('Build Prompts').item.json.provider;\nconst platforms = ['amazon', 'etsy', '1stdibs'];\nconst shotNames = ['master', 'macro_clasp', 'macro_stone', 'macro_chain', 'macro_pendant'];\nconst ext = provider === 'huggingface' ? 'jpg' : 'png';\n\nconst results = [];\nfor (let i = 0; i < items.length; i++) {\n  const shot = shotNames[i] || `shot_${i}`;\n  const binaryKey = items[i].binary ? Object.keys(items[i].binary)[0] : null;\n  for (const platform of platforms) {\n    results.push({\n      json: {\n        fileName: `${sku}_${shot}.${ext}`,\n        platform,\n        path: `${sku}/${platform}/${sku}_${shot}.${ext}`,\n        provider,\n        shot,\n        status: binaryKey ? 'ready' : 'missing'\n      },\n      binary: items[i].binary || undefined\n    });\n  }\n}\nreturn results;"
+        "jsCode": "const items = $input.all();\nconst sku = $('Build Prompts').first().json.sku;\nconst provider = $('Build Prompts').first().json.provider;\nconst platforms = ['amazon', 'etsy', '1stdibs'];\nconst shotNames = ['master', 'macro_clasp', 'macro_stone', 'macro_chain', 'macro_pendant'];\nconst ext = provider === 'huggingface' ? 'jpg' : 'png';\n\nconst results = [];\nfor (let i = 0; i < items.length; i++) {\n  const shot = shotNames[i] || `shot_${i}`;\n  const binaryKey = items[i].binary ? Object.keys(items[i].binary)[0] : null;\n  for (const platform of platforms) {\n    results.push({\n      json: {\n        fileName: `${sku}_${shot}.${ext}`,\n        platform,\n        path: `${sku}/${platform}/${sku}_${shot}.${ext}`,\n        provider,\n        shot,\n        status: binaryKey ? 'ready' : 'missing'\n      },\n      binary: items[i].binary || undefined\n    });\n  }\n}\nreturn results;"
       }
     },
     {
