@@ -1,0 +1,632 @@
+{
+  "name": "nlanlaVictory Phase 1 — White Background Assets",
+  "nodes": [
+    {
+      "id": "node-0001",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [120, 560],
+      "parameters": {}
+    },
+    {
+      "id": "node-0002",
+      "name": "Product Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [340, 560],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            { "id": "f001", "name": "sku",          "value": "NLV-TEST-001",                                              "type": "string" },
+            { "id": "f002", "name": "productName",   "value": "Diamond Solitaire Pendant Necklace",                       "type": "string" },
+            { "id": "f003", "name": "metal",         "value": "18kt recycled gold vermeil over recycled 925 sterling silver", "type": "string" },
+            { "id": "f004", "name": "chainType",     "value": "cable-link chain",                                          "type": "string" },
+            { "id": "f005", "name": "clasp",         "value": "lobster claw fastening",                                    "type": "string" },
+            { "id": "f006", "name": "stone",         "value": "lab-grown Asscher-cut diamond",                            "type": "string" },
+            { "id": "f007", "name": "setting",       "value": "square four-prong setting",                                 "type": "string" },
+            { "id": "f008", "name": "finish",        "value": "high polish",                                               "type": "string" },
+            { "id": "f009", "name": "lengthCm",      "value": "adjustable up to 45.5cm",                                   "type": "string" },
+            { "id": "f010", "name": "chainWidthMm",  "value": "1.2mm",                                                     "type": "string" },
+            { "id": "f011", "name": "pendantSizeMm", "value": "6x6mm",                                                     "type": "string" }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "node-0003",
+      "name": "Provider Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [560, 560],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "prov01",
+              "name": "provider",
+              "value": "huggingface",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "notes": "SWITCH PROVIDER HERE: set to 'huggingface' for free testing, 'stability' for production"
+    },
+    {
+      "id": "node-0004",
+      "name": "Build Prompts",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [780, 560],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "p001",
+              "name": "negativePrompt",
+              "value": "blurry, out of focus, watermark, text, logo, low quality, deformed, distorted, extra items, colored background, grey background, shadow artifacts, warped jewelry, duplicate",
+              "type": "string"
+            },
+            {
+              "id": "p002",
+              "name": "masterPrompt",
+              "value": "={{ 'Commercial jewelry photography of a ' + $json.productName + ', ' + $json.metal + ', ' + $json.chainType + ', ' + $json.stone + ' in ' + $json.setting + ', ' + $json.finish + ' finish, ' + $json.lengthCm + ', centered on a pure seamless solid white (#FFFFFF) background, macro microlens focus, ultra-sharp detail, crisp textures, shallow depth of field, elegant cinematic bokeh, high-end editorial studio lighting, realistic light caustics, physical light refractions, professional brilliant metallic gold shine, natural sparkling facets on diamond, the product fills 85% of the frame, zero props or distractions, 8K resolution, photorealistic' }}",
+              "type": "string"
+            },
+            {
+              "id": "p003",
+              "name": "claspPrompt",
+              "value": "={{ 'Extreme close-up macro photograph of a ' + $json.clasp + ' clasp on a fine jewelry necklace, ' + $json.metal + ', pure seamless solid white (#FFFFFF) background, ultra-sharp micro detail, professional studio lighting, 8K resolution, photorealistic' }}",
+              "type": "string"
+            },
+            {
+              "id": "p004",
+              "name": "stonePrompt",
+              "value": "={{ 'Extreme close-up macro photograph of a ' + $json.stone + ' in ' + $json.setting + ', ' + $json.metal + ', pure seamless solid white (#FFFFFF) background, ultra-sharp micro detail, brilliant light refractions and facets, professional studio lighting, 8K resolution, photorealistic' }}",
+              "type": "string"
+            },
+            {
+              "id": "p005",
+              "name": "chainPrompt",
+              "value": "={{ 'Extreme close-up macro photograph of a ' + $json.chainType + ', ' + $json.metal + ', ' + $json.chainWidthMm + ' width, pure seamless solid white (#FFFFFF) background, ultra-sharp micro detail, professional studio lighting, 8K resolution, photorealistic' }}",
+              "type": "string"
+            },
+            {
+              "id": "p006",
+              "name": "pendantPrompt",
+              "value": "={{ 'Extreme close-up macro photograph of a ' + $json.pendantSizeMm + ' pendant, ' + $json.stone + ' in ' + $json.setting + ', ' + $json.metal + ', ' + $json.finish + ' finish, pure seamless solid white (#FFFFFF) background, ultra-sharp micro detail, brilliant light refractions, professional studio lighting, 8K resolution, photorealistic' }}",
+              "type": "string"
+            },
+            {
+              "id": "p007",
+              "name": "sku",
+              "value": "={{ $json.sku }}",
+              "type": "string"
+            },
+            {
+              "id": "p008",
+              "name": "provider",
+              "value": "={{ $json.provider }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "node-0005",
+      "name": "Choose Provider",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1000, 560],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond01",
+              "leftValue": "={{ $json.provider }}",
+              "rightValue": "huggingface",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+
+    {
+      "id": "node-hf-master",
+      "name": "HF: Master",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1240, 200],
+      "parameters": {
+        "method": "POST",
+        "url": "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "bodyParameters": {
+          "parameters": [
+            { "name": "inputs", "value": "={{ $('Build Prompts').item.json.masterPrompt }}" }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Hugging Face"
+        }
+      }
+    },
+    {
+      "id": "node-hf-clasp",
+      "name": "HF: Clasp",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1240, 360],
+      "parameters": {
+        "method": "POST",
+        "url": "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "bodyParameters": {
+          "parameters": [
+            { "name": "inputs", "value": "={{ $('Build Prompts').item.json.claspPrompt }}" }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Hugging Face"
+        }
+      }
+    },
+    {
+      "id": "node-hf-stone",
+      "name": "HF: Stone",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1240, 520],
+      "parameters": {
+        "method": "POST",
+        "url": "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "bodyParameters": {
+          "parameters": [
+            { "name": "inputs", "value": "={{ $('Build Prompts').item.json.stonePrompt }}" }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Hugging Face"
+        }
+      }
+    },
+    {
+      "id": "node-hf-chain",
+      "name": "HF: Chain",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1240, 680],
+      "parameters": {
+        "method": "POST",
+        "url": "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "bodyParameters": {
+          "parameters": [
+            { "name": "inputs", "value": "={{ $('Build Prompts').item.json.chainPrompt }}" }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Hugging Face"
+        }
+      }
+    },
+    {
+      "id": "node-hf-pendant",
+      "name": "HF: Pendant",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1240, 840],
+      "parameters": {
+        "method": "POST",
+        "url": "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "bodyParameters": {
+          "parameters": [
+            { "name": "inputs", "value": "={{ $('Build Prompts').item.json.pendantPrompt }}" }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Hugging Face"
+        }
+      }
+    },
+    {
+      "id": "node-hf-merge",
+      "name": "Merge HF Images",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [1520, 520],
+      "parameters": {
+        "mode": "append",
+        "options": {}
+      }
+    },
+
+    {
+      "id": "node-sa-master",
+      "name": "Stab: Master",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1240, 1060],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.stability.ai/v2beta/stable-image/generate/core",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Accept", "value": "image/*" }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            { "name": "prompt",          "value": "={{ $('Build Prompts').item.json.masterPrompt }}" },
+            { "name": "negative_prompt", "value": "={{ $('Build Prompts').item.json.negativePrompt }}" },
+            { "name": "output_format",   "value": "png" },
+            { "name": "aspect_ratio",    "value": "1:1" }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Stability AI"
+        }
+      }
+    },
+    {
+      "id": "node-sa-clasp",
+      "name": "Stab: Clasp",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1240, 1220],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.stability.ai/v2beta/stable-image/generate/core",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Accept", "value": "image/*" }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            { "name": "prompt",          "value": "={{ $('Build Prompts').item.json.claspPrompt }}" },
+            { "name": "negative_prompt", "value": "={{ $('Build Prompts').item.json.negativePrompt }}" },
+            { "name": "output_format",   "value": "png" },
+            { "name": "aspect_ratio",    "value": "1:1" }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Stability AI"
+        }
+      }
+    },
+    {
+      "id": "node-sa-stone",
+      "name": "Stab: Stone",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1240, 1380],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.stability.ai/v2beta/stable-image/generate/core",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Accept", "value": "image/*" }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            { "name": "prompt",          "value": "={{ $('Build Prompts').item.json.stonePrompt }}" },
+            { "name": "negative_prompt", "value": "={{ $('Build Prompts').item.json.negativePrompt }}" },
+            { "name": "output_format",   "value": "png" },
+            { "name": "aspect_ratio",    "value": "1:1" }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Stability AI"
+        }
+      }
+    },
+    {
+      "id": "node-sa-chain",
+      "name": "Stab: Chain",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1240, 1540],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.stability.ai/v2beta/stable-image/generate/core",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Accept", "value": "image/*" }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            { "name": "prompt",          "value": "={{ $('Build Prompts').item.json.chainPrompt }}" },
+            { "name": "negative_prompt", "value": "={{ $('Build Prompts').item.json.negativePrompt }}" },
+            { "name": "output_format",   "value": "png" },
+            { "name": "aspect_ratio",    "value": "1:1" }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Stability AI"
+        }
+      }
+    },
+    {
+      "id": "node-sa-pendant",
+      "name": "Stab: Pendant",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1240, 1700],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.stability.ai/v2beta/stable-image/generate/core",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Accept", "value": "image/*" }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            { "name": "prompt",          "value": "={{ $('Build Prompts').item.json.pendantPrompt }}" },
+            { "name": "negative_prompt", "value": "={{ $('Build Prompts').item.json.negativePrompt }}" },
+            { "name": "output_format",   "value": "png" },
+            { "name": "aspect_ratio",    "value": "1:1" }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "name": "Stability AI"
+        }
+      }
+    },
+    {
+      "id": "node-sa-merge",
+      "name": "Merge Stability Images",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [1520, 1380],
+      "parameters": {
+        "mode": "append",
+        "options": {}
+      }
+    },
+
+    {
+      "id": "node-collect",
+      "name": "Collect & Name Files",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1760, 900],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Assign platform-specific filenames to all collected images\nconst items = $input.all();\nconst sku = $('Build Prompts').item.json.sku;\nconst provider = $('Build Prompts').item.json.provider;\nconst platforms = ['amazon', 'etsy', '1stdibs'];\n\nconst shotNames = ['master', 'macro_clasp', 'macro_stone', 'macro_chain', 'macro_pendant'];\nconst ext = provider === 'huggingface' ? 'jpg' : 'png';\n\nconst results = [];\nfor (let i = 0; i < items.length; i++) {\n  const shot = shotNames[i] || `shot_${i}`;\n  const item = items[i];\n  const binaryKey = item.binary ? Object.keys(item.binary)[0] : null;\n\n  for (const platform of platforms) {\n    results.push({\n      json: {\n        fileName: `${sku}_${shot}.${ext}`,\n        platform,\n        path: `${sku}/${platform}/${sku}_${shot}.${ext}`,\n        provider,\n        shot,\n        status: binaryKey ? 'ready' : 'missing',\n        binaryKey: binaryKey || null\n      },\n      binary: item.binary || undefined\n    });\n  }\n}\n\nreturn results;"
+      }
+    },
+    {
+      "id": "node-summary",
+      "name": "Phase 1 Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1980, 900],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const items = $input.all();\nconst ready = items.filter(i => i.json.status === 'ready');\nconst missing = items.filter(i => i.json.status !== 'ready');\n\nconst summary = {\n  status: missing.length === 0 ? 'COMPLETE' : 'PARTIAL',\n  provider: items[0]?.json?.provider || 'unknown',\n  totalImages: [...new Set(ready.map(i => i.json.shot))].length,\n  totalFiles: ready.length,\n  platforms: [...new Set(ready.map(i => i.json.platform))],\n  files: [...new Set(ready.map(i => i.json.path))],\n  missing: missing.map(i => i.json.fileName)\n};\n\nconsole.log('=== Phase 1 Summary ===');\nconsole.log(JSON.stringify(summary, null, 2));\n\nreturn [{ json: summary }];"
+      }
+    }
+  ],
+
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{ "node": "Product Data",    "type": "main", "index": 0 }]]
+    },
+    "Product Data": {
+      "main": [[{ "node": "Provider Config", "type": "main", "index": 0 }]]
+    },
+    "Provider Config": {
+      "main": [[{ "node": "Build Prompts",   "type": "main", "index": 0 }]]
+    },
+    "Build Prompts": {
+      "main": [[{ "node": "Choose Provider", "type": "main", "index": 0 }]]
+    },
+
+    "Choose Provider": {
+      "main": [
+        [
+          { "node": "HF: Master",  "type": "main", "index": 0 },
+          { "node": "HF: Clasp",   "type": "main", "index": 0 },
+          { "node": "HF: Stone",   "type": "main", "index": 0 },
+          { "node": "HF: Chain",   "type": "main", "index": 0 },
+          { "node": "HF: Pendant", "type": "main", "index": 0 }
+        ],
+        [
+          { "node": "Stab: Master",  "type": "main", "index": 0 },
+          { "node": "Stab: Clasp",   "type": "main", "index": 0 },
+          { "node": "Stab: Stone",   "type": "main", "index": 0 },
+          { "node": "Stab: Chain",   "type": "main", "index": 0 },
+          { "node": "Stab: Pendant", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+
+    "HF: Master":  { "main": [[{ "node": "Merge HF Images", "type": "main", "index": 0 }]] },
+    "HF: Clasp":   { "main": [[{ "node": "Merge HF Images", "type": "main", "index": 1 }]] },
+    "HF: Stone":   { "main": [[{ "node": "Merge HF Images", "type": "main", "index": 2 }]] },
+    "HF: Chain":   { "main": [[{ "node": "Merge HF Images", "type": "main", "index": 3 }]] },
+    "HF: Pendant": { "main": [[{ "node": "Merge HF Images", "type": "main", "index": 4 }]] },
+
+    "Merge HF Images": {
+      "main": [[{ "node": "Collect & Name Files", "type": "main", "index": 0 }]]
+    },
+
+    "Stab: Master":  { "main": [[{ "node": "Merge Stability Images", "type": "main", "index": 0 }]] },
+    "Stab: Clasp":   { "main": [[{ "node": "Merge Stability Images", "type": "main", "index": 1 }]] },
+    "Stab: Stone":   { "main": [[{ "node": "Merge Stability Images", "type": "main", "index": 2 }]] },
+    "Stab: Chain":   { "main": [[{ "node": "Merge Stability Images", "type": "main", "index": 3 }]] },
+    "Stab: Pendant": { "main": [[{ "node": "Merge Stability Images", "type": "main", "index": 4 }]] },
+
+    "Merge Stability Images": {
+      "main": [[{ "node": "Collect & Name Files", "type": "main", "index": 0 }]]
+    },
+
+    "Collect & Name Files": {
+      "main": [[{ "node": "Phase 1 Summary", "type": "main", "index": 0 }]]
+    }
+  },
+
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": []
+}
