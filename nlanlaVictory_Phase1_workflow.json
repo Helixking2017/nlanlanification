@@ -47,12 +47,23 @@
         "duplicateItem": false,
         "assignments": {
           "assignments": [
-            { "id": "c001", "name": "provider",       "value": "huggingface",                    "type": "string" },
-            { "id": "c002", "name": "hfApiKey",       "value": "={{ $env.HUGGING_FACE_API_KEY }}", "type": "string" },
-            { "id": "c003", "name": "stabilityApiKey","value": "={{ $env.STABILITY_AI_API_KEY }}", "type": "string" }
+            { "id": "c001", "name": "provider",       "value": "huggingface",                      "type": "string" },
+            { "id": "c002", "name": "hfApiKey",       "value": "={{ $env.HUGGING_FACE_API_KEY }}",  "type": "string" },
+            { "id": "c003", "name": "stabilityApiKey","value": "={{ $env.STABILITY_AI_API_KEY }}",  "type": "string" },
+            { "id": "c004", "name": "sku",            "value": "={{ $json.sku }}",                  "type": "string" },
+            { "id": "c005", "name": "productName",    "value": "={{ $json.productName }}",          "type": "string" },
+            { "id": "c006", "name": "metal",          "value": "={{ $json.metal }}",                "type": "string" },
+            { "id": "c007", "name": "chainType",      "value": "={{ $json.chainType }}",            "type": "string" },
+            { "id": "c008", "name": "clasp",          "value": "={{ $json.clasp }}",                "type": "string" },
+            { "id": "c009", "name": "stone",          "value": "={{ $json.stone }}",                "type": "string" },
+            { "id": "c010", "name": "setting",        "value": "={{ $json.setting }}",              "type": "string" },
+            { "id": "c011", "name": "finish",         "value": "={{ $json.finish }}",               "type": "string" },
+            { "id": "c012", "name": "lengthCm",       "value": "={{ $json.lengthCm }}",             "type": "string" },
+            { "id": "c013", "name": "chainWidthMm",   "value": "={{ $json.chainWidthMm }}",         "type": "string" },
+            { "id": "c014", "name": "pendantSizeMm",  "value": "={{ $json.pendantSizeMm }}",        "type": "string" }
           ]
         },
-        "options": { "include": "all" }
+        "options": {}
       }
     },
     {
@@ -148,7 +159,8 @@
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
-            { "name": "Authorization", "value": "={{ $json.authHeader }}" }
+            { "name": "Authorization", "value": "={{ $json.authHeader }}" },
+            { "name": "Accept",        "value": "image/jpeg" }
           ]
         },
         "sendBody": true,
@@ -173,7 +185,8 @@
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
-            { "name": "Authorization", "value": "={{ $json.authHeader }}" }
+            { "name": "Authorization", "value": "={{ $json.authHeader }}" },
+            { "name": "Accept",        "value": "image/jpeg" }
           ]
         },
         "sendBody": true,
@@ -198,7 +211,8 @@
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
-            { "name": "Authorization", "value": "={{ $json.authHeader }}" }
+            { "name": "Authorization", "value": "={{ $json.authHeader }}" },
+            { "name": "Accept",        "value": "image/jpeg" }
           ]
         },
         "sendBody": true,
@@ -223,7 +237,8 @@
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
-            { "name": "Authorization", "value": "={{ $json.authHeader }}" }
+            { "name": "Authorization", "value": "={{ $json.authHeader }}" },
+            { "name": "Accept",        "value": "image/jpeg" }
           ]
         },
         "sendBody": true,
@@ -248,7 +263,8 @@
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
-            { "name": "Authorization", "value": "={{ $json.authHeader }}" }
+            { "name": "Authorization", "value": "={{ $json.authHeader }}" },
+            { "name": "Accept",        "value": "image/jpeg" }
           ]
         },
         "sendBody": true,
